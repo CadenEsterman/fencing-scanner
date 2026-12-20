@@ -1,0 +1,24 @@
+# Videos (too large for GitHub, and personal)
+*.mov
+*.MOV
+*.mp4
+*.MP4
+*.avi
+*.mkv
+
+# Downloaded pose model (the script downloads it automatically)
+models/
+
+# Generated results (regenerate by running the script)
+output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
