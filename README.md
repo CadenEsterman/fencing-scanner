@@ -1,6 +1,6 @@
 # Fencing Feedback Engine
 
-A computer vision tool that analyzes video of a foil fencer's lunges and gives technique feedback, the kind of thing a coach would point out, measured frame by frame.
+A computer vision tool that analyzes video of a foil fencer's lunges and gives technique feedback, measured frame by frame.
 
 Film yourself from the side, run the script, and it finds every lunge and reports:
 
@@ -13,9 +13,9 @@ Film yourself from the side, run the script, and it finds every lunge and report
 
 ## How it works
 
-1. **Pose estimation.** Each frame goes through [MediaPipe Pose Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker), which finds 33 body keypoints (hips, knees, ankles, heels, wrists and so on).
+1. **Pose estimation.** Each frame goes through [MediaPipe Pose Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker), which finds 33 body keypoints (hips, knees, ankles, heels, wrists, etc).
 2. **Fencing measurements.** The script works out which way the fencer is facing and which leg and arm are in front, then computes joint angles and positions. Distances are measured in *leg lengths*, so results don't depend on camera distance or the fencer's height.
-3. **Lunge detection.** A lunge shows up as a stretch where the stance is much wider than en garde. For each one the script finds three moments:
+3. **Lunge detection.** A lunge shows up as a stretch where the stance is much wider than en garde position. For each one the script finds three moments:
    - **start:** the front foot begins to move
    - **kick:** widest stance, with the front leg still in the air
    - **landing:** the deepest point, where form is measured
@@ -34,7 +34,7 @@ From two of my own practice sessions:
 | Back leg straight at landing | 18/18 | 12/13 |
 | Back foot slid forward | not measured yet | 13/13 |
 
-Adding the back-foot check turned up a habit that hadn't been flagged before: the back foot slides forward 20–45 cm as I land.
+Adding the back-foot check turned up a habit that hadn't been flagged before: the back foot slides forward 20–45 cm as I land and sometimes my heel comes off the ground. This marks an overextended lunge. It is worth noting that in Session 2 I was much more focused on getting my arm extended before the kick and push of the lunge. 
 
 ![Heel lift on an overextended lunge](examples/lunge12_heel_lift.png)
 
@@ -48,7 +48,7 @@ pip install -r requirements.txt
 
 ## Usage
 
-Film from the side, with the camera roughly perpendicular to the direction you lunge, your whole body in frame, and 60fps if your phone supports it.
+Film from the side, with the camera roughly perpendicular to the direction you lunge, your whole body in frame, and 60fps if your phone supports it. Also ensure your body is well lit and do not wear baggy clothes that obscure your joint locations. 
 
 ```
 python analyze_lunges.py my_lunges.mov
